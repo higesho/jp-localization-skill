@@ -69,6 +69,7 @@
 | Virtools（GDI 描画。字幕は空白でだけ折り返す） | Syberia |
 | Virtools（日本語フォントは 2 文字の「\n」でだけ改行。画像は .syb 内にあり VxBigFile::Find をフック） | Syberia II |
 | Unity Mono（version.dll＋埋め込み C# DLL、旧 TMP のフォント資産を中身ごと差し替え） | Syberia 3 |
+| Unity 2022 Mono x64（version.dll＋埋め込み C# DLL、Harmony はゲーム同梱。表示時の雛形翻訳、生成される歴史の文章はコードから文の骨組みと部品を抜き出して DF 風のテンプレート表で訳す（遅延読み込み・アンカー語索引）） | Caves of Qud |
 | id Tech 3 | Return to Castle Wolfenstein、RealRTCW |
 | LEGO TT（ft2 フォント、DAT） | LEGO 各作 |
 | オンライン作品（EULA に注意） | Elite Dangerous |
