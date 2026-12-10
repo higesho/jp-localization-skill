@@ -15,6 +15,7 @@ DOS/DOSBox の作品から、Windows ネイティブの作品、Unity・Unreal�
 | `references/injection.md` | 注入方式の優先順位、proxy DLL の選び方、文字列の再配置、リソースの再構築、エンジン別のランタイムフック、ムービー字幕 |
 | `references/encoding-fonts.md` | 文字コードの選び方、ゲーム側の文字処理が壊す箇所、グリフの供給、自由フォント、高解像度オーバーレイ、字送り、改行と禁則 |
 | `references/translation.md` | 抽出から並列翻訳、統合、表記統一までのパイプライン、訳してはいけない文字列、LLM 翻訳の落とし穴、検査スクリプト、音声の書き起こし |
+| `references/review.md` | 翻訳後の対訳チェック：原文と一文ずつ突き合わせる見直し、人物表（口調表）と用語集の誤りの元と防ぎ方、担当への指示、取り込まない直し |
 | `references/testing.md` | フォーカスを奪わない入力の注入、画面の取得、描画文字ログによる自動照合、よくあるハマり、後始末 |
 | `references/release.md` | 配布前チェックリスト、配布物の中身、不具合報告への対応と再発防止表 |
 | `references/title-index.md` | エンジン・方式からタイトルを引く事例索引 |

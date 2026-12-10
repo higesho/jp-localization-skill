@@ -37,6 +37,7 @@ description: 英語の PC ゲームを日本語化するパッチを作るため
 | 2 注入方式 | [references/injection.md](references/injection.md) |
 | 3 文字コード・フォント・改行 | [references/encoding-fonts.md](references/encoding-fonts.md) |
 | 4 翻訳パイプライン | [references/translation.md](references/translation.md) |
+| 4b 対訳チェック（意味・口調表・用語集の見直し） | [references/review.md](references/review.md) |
 | 5 テストハーネス | [references/testing.md](references/testing.md) |
 | 6〜7 配布前チェック・報告対応 | [references/release.md](references/release.md) |
 | エンジン別の事例を探す | [references/title-index.md](references/title-index.md) |
@@ -63,12 +64,13 @@ description: 英語の PC ゲームを日本語化するパッチを作るため
 ### 4. 翻訳
 1. extract
 2. chunk（会話順、話者付き）
-3. LLM サブエージェントで並列翻訳する。用語集と文体表を添える。固有名詞は先に上位モデルで決め、本文は軽量モデルで訳す。
+3. LLM サブエージェントで並列翻訳する。用語集と文体表を添える。固有名詞と人物表（性別・一人称・口調）は先に上位モデルで決め、本文は軽量モデルで訳す。人物表は紹介文・地の文の he/she・台詞を見て作り、「ファイル＋名前」で区別する。
 4. check_chunk
 5. merge（優先順位は fixes.json、自動修正、out の順）
 6. postfix（表記統一）
 7. make_data／make_font
 8. build
+9. **対訳チェック**：原文と一文ずつ突き合わせ、口調表・用語集・本文の意味を見直す（[references/review.md](references/review.md)）。形式チェックだけで配布しない。
 
 シリーズものは用語表を共有して統一する。
 
