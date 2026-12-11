@@ -40,6 +40,7 @@
   - Enlarging the font file overflowed a fixed-length buffer. Leave the file alone and swap the font in the setup function instead. Fill unused cells with space records; zero-width records broke loading (Demon Stone).
   - **GL**: keep a cache per context. Use a dedicated texture-name range from 0x7f000000 up. Check widths and regenerate. Do not use glPixelTransfer (KOTOR).
 - **Load OS fonts at runtime**: TMP's CreateFontAsset (W3), CreateDynamicFontFromOSFont (Fallout Shelter). This avoids shipping fonts in the patch.
+- **TMP fallback submeshes for Japanese glyphs are missing from lists a UI widget collected earlier.** Tooltip frameworks (ModelShark.Tooltip and similar) gather CanvasRenderer/Graphic components before showing and fade in only those. A TMP_SubMeshUI created later stays at alpha 0, so only the Japanese part shows blank. Hook the show call and re-collect the lists first (Caves of Qud Look panel).
 - **Collect the character set from the entire translation**, including characters used by C strings inside the exe (LEGO SW was missing 「比」). If users can edit the translation, include every cp932 character (Darkest Hour).
 - **Noto Serif JP VF lacks 「岸」 and 「≒」.** Fill them in from Yawamin with add_missing (Arcanum, HoMM4).
 - **When the game's font lacks a glyph, the game may fall back to English.** Provide a path that can draw JP even in small fonts (Grimoire).

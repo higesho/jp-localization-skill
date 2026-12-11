@@ -40,6 +40,7 @@
   - フォントファイルを大きくしたら固定長バッファがあふれた。ファイルは触らず、セットアップ関数で差し替える。未使用セルには space のレコードを入れる。幅 0 のレコードは読込を壊した（Demon Stone）。
   - **GL**：コンテキストごとにキャッシュを持つ。テクスチャ名は 0x7f000000 以降の専用範囲を使う。幅をチェックして再生成する。glPixelTransfer は使わない（KOTOR）。
 - **実行時に OS フォントを読む**：TMP の CreateFontAsset（W3）、CreateDynamicFontFromOSFont（Fallout Shelter）。配布物にフォントを入れずに済む。
+- **TMP のフォールバックで出る日本語のサブメッシュは、UI 部品が先に集めた描画物の一覧に入らない。** ツールチップ類（ModelShark.Tooltip など）は表示前に CanvasRenderer/Graphic を集めて、その分だけ不透明にする。後から作られた TMP_SubMeshUI は alpha 0 のまま残り、日本語部分だけ空欄になる。表示の直前に一覧を集め直すフックを入れる（Caves of Qud の「見る」画面）。
 - **収録文字は訳文全体から集める。** exe 内の C 文字列が使う字も含める（LEGO SW で「比」が欠けた）。利用者が訳文を編集できる形式なら、cp932 の全字を入れる（Darkest Hour）。
 - **Noto Serif JP VF には「岸」「≒」が無い。** Yawamin から add_missing で補う（Arcanum、HoMM4）。
 - **ゲームのフォントにグリフが無いと、英語にフォールバックすることがある。** 小さいフォントでも JP を描ける経路を作る（Grimoire）。
