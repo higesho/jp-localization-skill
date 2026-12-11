@@ -1,5 +1,7 @@
 # jp-localization — ゲーム日本語化パッチ作成スキル
 
+> 13 言語のどれからどれへでも訳せる統合版は [game-localization-skill](https://github.com/higesho/game-localization-skill) にあります。各言語版の一覧：https://higesho.github.io/ja/skills/
+
 英語の PC ゲームを日本語化するパッチを作るための手順書です。Claude 用のスキル形式（`SKILL.md` と参照ファイル）で書いてあります。
 
 DOS/DOSBox の作品から、Windows ネイティブの作品、Unity・Unreal・Infinity Engine EE・Electron などの新しめのエンジンまで、約 100 本の日本語化で得た手法・判断・落とし穴をまとめました。

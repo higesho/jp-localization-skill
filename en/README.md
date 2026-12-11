@@ -1,5 +1,7 @@
 # jp-localization (English edition)
 
+> A combined edition that covers all 13 languages, with any of them as the source or the target, is at [game-localization-skill](https://github.com/higesho/game-localization-skill). Overview of all editions: https://higesho.github.io/ja/skills/
+
 This folder holds the English edition of the `jp-localization` skill: a guide for building **Japanese** translation patches for English PC games, written as a Claude skill (`SKILL.md` plus reference files). The content matches the Japanese edition in [`../jp-localization/`](../jp-localization/); only the documentation language differs. Use this edition when you work with Claude in English.
 
 It collects the techniques, decisions and pitfalls from localizing about 100 English PC games into Japanese, from DOS/DOSBox titles to native Windows games and newer engines (Unity, Unreal, Infinity Engine EE, Electron and others).
