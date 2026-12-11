@@ -6,6 +6,8 @@ DOS/DOSBox の作品から、Windows ネイティブの作品、Unity・Unreal�
 
 *A Claude skill (written in Japanese) for building Japanese fan-translation patches for English PC games: engine identification, injection methods, encodings/fonts/line breaking, LLM-assisted translation pipelines, test harnesses, pre-release checks and bug-report handling.*
 
+**English edition:** [`en/`](en/) — the same skill with English documentation, for use in English-language environments.
+
 ## 内容
 
 | ファイル | 内容 |

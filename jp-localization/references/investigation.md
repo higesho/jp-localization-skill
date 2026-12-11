@@ -102,7 +102,7 @@ DOSBox 内部のグローバル（CallBack_Handlers、cpu_regs、Segs、TLB、DO
 - Steam 0.72、inXile 0.74：別の表を持つ
 
 ### 対策
-- DOSBox.exe の md5 とバイトチェックで `g_builds[]`／`verify_dosbox()` の表を選ぶ。新しいパッチには必ずこのデュアルビルド検査を入れる（gog-dosbox-support）。
+- DOSBox.exe の md5 とバイトチェックで `g_builds[]`／`verify_dosbox()` の表を選ぶ。新しいパッチには必ずこのデュアルビルド検査を入れる。
 - 各アドレスは、それを参照しているコードと突き合わせて検証する（Drakkhen の REF 表）。
 - コールバックは遅延インストールする。最初に EXE が fopen された時点で、CB_HANDLERS の空きスロットに入れる（UFO）。
 - GOG 版が手元になくても、GOG DOSBox を借りて Steam 版のデータで試す（`win.py start gog`）。readme には「GOG 版本体は未検証」と書く。
