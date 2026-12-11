@@ -83,6 +83,17 @@
 - **PhysicsFS 系は CreateFile が効かない。** XML_Parse と PHYSFS_mount をフックする（Dredmor）。
 - **id Tech 3 x64**：SDL_LoadFunction をフックする（RealRTCW）。
 
+## 版の違いに強い差し込み（Harmony / C#）
+- **差し込み先は検索で決める。** 引数の型の並びで決め打ちしない（Caves of Qud v1.2 の Hooks.cs）。
+  - 型は完全名で探し、見つからなければゲームのアセンブリを単純名で探す。名前空間の移動に強くなる。メソッドが見当たらなければ入れ子の型（Origin.Loader など）も探す。
+  - メソッドは名前の候補で集める。差し込む側の関数の引数（名前、`__0` などの位置、型、ref、`__instance`、`__result`）から「相手に必要なもの」を割り出し、合う候補だけに当てる。
+  - 差し込む側の引数は、名前ではなく位置 `__0` で受ける。型は共通の親（`IReadOnlyList<string>`、`object`）で受ける。2.0.211 の `string[]`/`List<string>` と 2.0.213 の `IReadOnlyList<string>` を 1 本で受けられた。
+  - 起動ログに「どの差し込みがどの関数に当たったか」と「見つからなかったもの」を一覧で出す。版でしか存在しない型の差し込みは、型があるときだけ試す。
+- **1 つの DLL で複数の版に対応したか確かめる。** 各版の Managed を ref/<版> に写し、それぞれを参照してコンパイルする。`ilspycmd --ilcode` の出力からメンバー参照（call/callvirt/newobj/ldfld …）の行だけ取り出して比べる（tools/compat_check.py）。同じなら、その DLL はどちらの版でも同じ関数を呼ぶ。違う所はリフレクション（Compat.cs）に替える。
+- **ゲームの拡張メソッドと名前がぶつかることがある。** `string[].Contains` が新しい版の参照で ZString の拡張に解決され、コンパイルが通らなかった。`Array.IndexOf` を使う。
+- **公式の翻訳の入口があれば、そこに訳を渡す。** CoQ 2.0.213 の `XRL.Language.Strings.TryGetString(Context, ID, out Result)` は、外れると Result に ID（英語の雛形）を入れて false を返す。後置きで訳表を引いて Result を差し替え、`__result = true` にする。会話は true のときしか結果を使わない。部分訳（行ごとの一部訳）はここでは使わない。断片 "There" が入り込んで、導入文に混ざった。
+  - 公式の例ファイル（ExampleLanguage/*.example.xml の ▶ 印）から、訳すべき属性の規則（タグ、part、属性）を学び、データ全体に当てて抽出する。例に載っていない所（CoQ では Origins の導入文 <p>）は別に拾う。
+
 ## ムービー字幕
 - **フック先。**
   - Bink：BinkOpen、BinkCopyToBuffer、BinkClose を IAT でフックする（FoT、SpellForce、KOTOR、TFTD）。
