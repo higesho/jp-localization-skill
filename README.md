@@ -31,6 +31,7 @@ DOS/DOSBox の作品から、Windows ネイティブの作品、Unity・Unreal�
 - **Claude Code**：`jp-localization` フォルダを `~/.claude/skills/` か、プロジェクトの `.claude/skills/` に置きます。「〇〇を日本語化して」のような依頼をすると、Claude がこのスキルを読み込みます。
 - **Claude アプリ（claude.ai など）**：`jp-localization` フォルダを zip にまとめ、スキルのアップロード機能で追加します。
 - 人が読む手順書としてもそのまま使えます。
+- **ブラウザからそのまま実行**：ローカルへの導入や特定のエージェントに依存せず試したい場合は、[PCゲーム日本語化パッチ作成をブラウザ上で開く](https://socialistic.ai/ja/skill/jp-localization-skill-839574?utm_source=github&utm_medium=readme&utm_campaign=20261213-static-page-skill-creators&utm_content=hyperlink) から手順を実行できます。
 
 ## 注意
 
