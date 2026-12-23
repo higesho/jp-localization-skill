@@ -27,6 +27,7 @@ It collects the techniques, decisions and pitfalls from localizing about 100 Eng
 - **Claude Code**: put the `jp-localization` folder from this directory in `~/.claude/skills/` or in a project's `.claude/skills/`. Install only one edition (English or Japanese); both use the skill name `jp-localization`.
 - **Claude apps (claude.ai etc.)**: zip the `jp-localization` folder and add it with the skill upload feature.
 - It also works as a plain manual for people.
+- **Run directly in browser**: to walk through the workflow without local setup or a specific local agent, [run the jp-localization skill online](https://socialistic.ai/en/skill/jp-localization-skill-839574?utm_source=github&utm_medium=readme&utm_campaign=20261213-static-page-skill-creators&utm_content=hyperlink).
 
 ## Notes
 
